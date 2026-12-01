@@ -1,4 +1,4 @@
-import { createAppBridge, createGameSdkFromConfig, RESULT_RULE_CODES } from '../vendor/whack-game-sdk-0.1.35/index.js';
+import { createAppBridge, createGameSdkFromConfig, RESULT_RULE_CODES } from '../vendor/whack-game-sdk-0.1.38/index.js';
 import { PATTERNS } from './patterns.js';
 
 // 固定 PK 关卡池和顺序，普通模式的关卡排序及本地记录不参与抽图。
@@ -26,7 +26,7 @@ function pickRoomPattern(roomId) {
 export async function startPkLobby(root, startRound, stopRound) {
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('../vendor/whack-game-sdk-0.1.35/styles.css', import.meta.url).href;
+  stylesheet.href = new URL('../vendor/whack-game-sdk-0.1.38/styles.css', import.meta.url).href;
   const stylesReady = new Promise((resolve, reject) => {
     stylesheet.onload = resolve;
     stylesheet.onerror = () => reject(new Error('无法加载 PK 界面样式。'));
