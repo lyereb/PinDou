@@ -100,7 +100,6 @@ const app = document.getElementById('app');
 let currentScreen = 'home';
 let galleryReturnTo = 'home';
 let lastPickedPatternId = null;
-let pkRound = null;
 
 // ==================== 滚动抽图状态 ====================
 const ITEM_HEIGHT = 112;
@@ -383,7 +382,7 @@ function enterRouletteScreen() {
   els.btnRouletteConfirmLabel.textContent = '确定';
 
   const cycleLen = PATTERNS.length * ITEM_HEIGHT;
-  roulette.offsetY = pkRound ? 0 : Math.random() * cycleLen;
+  roulette.offsetY = Math.random() * cycleLen;
   roulette.mode = 'spinning';
   roulette.lastFrameTime = performance.now();
   roulette.lastTickIndex = Math.floor(roulette.offsetY / ITEM_HEIGHT);
@@ -424,7 +423,6 @@ function enterRouletteScreen() {
   };
 
   roulette.rafId = requestAnimationFrame(tick);
-  if (pkRound) triggerRouletteStop(pkRound.pattern);
 }
 
 function applyRouletteTransform(scrollY) {
@@ -446,7 +444,8 @@ function pickRandomPattern() {
   return chosen;
 }
 
-function triggerRouletteStop(chosen = pickRandomPattern()) {
+function triggerRouletteStop() {
+  const chosen = pickRandomPattern();
   roulette.chosenPattern = chosen;
   const targetIndex = PATTERNS.findIndex((p) => p.id === chosen.id);
   const cycleLen = PATTERNS.length * ITEM_HEIGHT;
@@ -533,7 +532,6 @@ function startLevel(rawPattern) {
 
   updateStageUI();
   renderBaskets();
-  if (pkRound) game.timerStartedAt = performance.now();
   startGameLoop();
 }
 
@@ -969,10 +967,6 @@ function completeLevel() {
 
   updateStageUI();
   feedback.playWin();
-  if (pkRound) {
-    pkRound.finish(Math.round(finalMs));
-    return;
-  }
   renderer.spawnSparkles(renderer.size / 2, renderer.size / 2, '#FF89B5', 18);
 
   const result = recordCompletion(game.rawPattern.id, finalMs);
@@ -1038,36 +1032,4 @@ function openDetailModal(pattern, rec) {
   els.modalDetail.classList.remove('hidden');
 }
 
-function startPkRound(container, pattern, finish) {
-  pkRound = { pattern, finish };
-  app.dataset.pk = '';
-  container.append(app);
-  app.hidden = false;
-  showScreen('roulette');
-}
-
-function stopPkRound() {
-  if (!pkRound) return;
-  pkRound = null;
-  app.hidden = true;
-  delete app.dataset.pk;
-  document.body.prepend(app);
-  showScreen('home');
-}
-
 init();
-
-const params = new URLSearchParams(window.location.search);
-if (['group_id', 'game_id', 'chat_room_id'].some((name) => params.has(name))) {
-  app.hidden = true;
-  const root = document.getElementById('whack-sdk-root');
-  const loading = document.getElementById('pk-loading');
-  root.hidden = false;
-  import('./pk.js?v=sdk-0.1.46')
-    .then(({ startPkLobby }) => startPkLobby(root, startPkRound, stopPkRound))
-    .then(() => loading.remove())
-    .catch((error) => {
-      loading.textContent = '双人 PK 加载失败，请刷新后重试。';
-      console.error('双人 PK 加载失败', error);
-    });
-}
