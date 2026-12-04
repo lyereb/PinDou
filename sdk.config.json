@@ -1,5 +1,6 @@
 {
-  "version": "1.00",
+  "version": "1.06",
+  "orientation": "portrait",
   "title": "少女拼豆物语",
   "lobby": {
     "mode": "duel",

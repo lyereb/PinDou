@@ -44,6 +44,7 @@ body {
   position: relative;
   width: 100%;
   max-width: 450px;
+  height: 100vh;
   height: 100dvh;
   max-height: 920px;
   margin: 0 auto;
@@ -63,6 +64,7 @@ body {
     justify-content: center;
   }
   .app-shell {
+    height: min(94vh, 860px);
     height: min(94dvh, 860px);
     border-radius: 30px;
     border: 4px solid rgba(255, 255, 255, 0.85);
@@ -97,7 +99,7 @@ body {
   text-align: center;
 }
 
-#whack-sdk-root .whack-sdk:has(> [data-screen="playing"]) {
+#whack-sdk-root .whack-sdk[data-screen="playing"]:not([data-orientation="landscape"]) {
   position: fixed;
   inset: 0;
   z-index: 1000;
@@ -107,7 +109,7 @@ body {
   background: transparent;
 }
 
-#whack-sdk-root .whack-sdk:has(> [data-screen="playing"]) > .whack-sdk-header:has([data-connection="open"]):not(:has(button:not([hidden]))) {
+#whack-sdk-root .whack-sdk[data-screen="playing"] > .whack-sdk-header[data-connection="open"][data-can-retry="false"] {
   display: none;
 }
 
@@ -550,6 +552,7 @@ body {
 .roulette-machine {
   position: relative;
   width: min(310px, 86vw);
+  height: min(370px, 50vh);
   height: min(370px, 50dvh);
   padding: 12px;
   border-radius: 28px;
@@ -847,6 +850,8 @@ body {
 
 .board-frame {
   position: relative;
+  width: min(92vw, 376px, 52vh);
+  height: min(92vw, 376px, 52vh);
   width: min(92vw, 376px, 52dvh);
   height: min(92vw, 376px, 52dvh);
   border-radius: 18px;
